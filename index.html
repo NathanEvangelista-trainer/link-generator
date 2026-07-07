@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ITNST Guide Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      font-size: 11pt;
+      font-weight: bold;
+      margin: 20px;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+      font-size: 11pt;
+      font-family: 'Lexend', sans-serif;
+    }
+    #output {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+    }
+    a {
+      color: blue;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: 'Lexend', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>ITNST Guide Generator</h1>
+  <p>Enter the links below, then click "Generate Guide" to produce the formatted training guide with clickable links.</p>
+
+  <!-- Inputs -->
+  <h2>Main Sections</h2>
+  <label>Training Schedule Link: <input id="schedule"></label>
+  <label>Training Module Link: <input id="module"></label>
+
+  <h2>Assignments</h2>
+  <label>Assignment 1 Link: <input id="a1"></label>
+  <label>Assignment 2 Link: <input id="a2"></label>
+  <label>Assignment 3 Link: <input id="a3"></label>
+  <label>Assignment 4 Link: <input id="a4"></label>
+
+  <h2>Sharings</h2>
+  <label>Sharing 1 Link: <input id="s1"></label>
+  <label>Sharing 2 Link: <input id="s2"></label>
+  <label>Sharing 3 Link: <input id="s3"></label>
+  <label>Sharing 4 Link: <input id="s4"></label>
+  <label>Sharing 5 Link: <input id="s5"></label>
+  <label>Sharing 6 Link: <input id="s6"></label>
+  <label>Sharing 7 Link: <input id="s7"></label>
+  <label>Sharing 8 Link: <input id="s8"></label>
+  <label>Sharing 9 Link: <input id="s9"></label>
+  <label>Sharing 10 Link: <input id="s10"></label>
+
+  <h2>Quizzes</h2>
+  <label>Quiz 1 Link: <input id="q1"></label>
+  <label>Quiz 2 Link: <input id="q2"></label>
+  <label>Quiz 3 Link: <input id="q3"></label>
+  <label>Quiz 4 Link: <input id="q4"></label>
+  <label>Quiz 5 Link: <input id="q5"></label>
+  <label>Quiz 6 Link: <input id="q6"></label>
+  <label>Quiz 7 Link: <input id="q7"></label>
+
+  <h2>Video Assignments</h2>
+  <label>Video Assignment Guide 1 Link: <input id="video1"></label>
+  <label>Video Assignment Guide 2 Link: <input id="video2"></label>
+  <label>Video Assignment Guide 3 Link: <input id="video3"></label>
+
+  <h2>Field Training</h2>
+  <label>Field Training Instructions Link: <input id="ftguide"></label>
+  <label>Field Training 1 Form Link: <input id="ft1"></label>
+  <label>Field Training 2 Form Link: <input id="ft2"></label>
+  <label>Field Training 3 Form Link: <input id="ft3"></label>
+
+  <h2>Final Exam</h2>
+  <label>Final Exam Link: <input id="final"></label>
+
+  <button onclick="generateGuide()">Generate Guide</button>
+
+  <h2>Generated Guide</h2>
+  <div id="output"></div>
+
+  <script>
+    function link(label, url) {
+      return url ? `👉 <a href="${url}" target="_blank">${label}</a>` : "";
+    }
+
+    function generateGuide() {
+      const g = id => document.getElementById(id).value.trim();
+
+      let html = `
+<h1>ITNST Guide</h1>
+<h3>Initial Training for New SMLC Therapists</h3>
+<p>Welcome to ITNST! This guide will serve as your comprehensive guide throughout the training program. It provides the schedule, module, post-session activities, quizzes, and field training instructions, with direct links to all resources you will need.</p>
+
+<h2>Training Schedule</h2>
+<p>View and download the complete ITNST training schedule.<br>
+${link("Click here to access the Training Schedule", g("schedule"))}</p>
+
+<h2>Training Module</h2>
+<p>Access the full ITNST module containing the topics and references.<br>
+${link("Click here to view the Training Module", g("module"))}</p>
+
+<h2>Post-Session Activities</h2>
+<p>Your learning progress will be reinforced through the following activities:</p>
+
+<h3>Assignments</h3>
+<ul>
+  <li>Assignment No. 1 (Post-Session 3)<br>${link("Click here for Assignment No. 1", g("a1"))}</li>
+  <li>Assignment No. 2 (Post-Session 10)<br>${link("Click here for Assignment No. 2", g("a2"))}</li>
+  <li>Assignment No. 3 (Post-Session 12)<br>${link("Click here for Assignment No. 3", g("a3"))}</li>
+  <li>Assignment No. 4 (Post-Session 14)<br>${link("Click here for Assignment No. 4", g("a4"))}</li>
+</ul>
+
+<h3>Sharings</h3>
+<ul>
+  <li>Sharing No. 1 (Post-Session 1)<br>${link("Click here for Sharing No. 1", g("s1"))}</li>
+  <li>Sharing No. 2 (Post-Session 1)<br>${link("Click here for Sharing No. 2", g("s2"))}</li>
+  <li>Sharing No. 3 (Post-Session 2)<br>${link("Click here for Sharing No. 3", g("s3"))}</li>
+  <li>Sharing No. 4 (Post-Session 3)<br>${link("Click here for Sharing No. 4", g("s4"))}</li>
+  <li>Sharing No. 5 (Post-Session 4)<br>${link("Click here for Sharing No. 5", g("s5"))}</li>
+  <li>Sharing No. 6 (Post-Session 9)<br>${link("Click here for Sharing No. 6", g("s6"))}</li>
+  <li>Sharing No. 7 (Post-Session 10)<br>${link("Click here for Sharing No. 7", g("s7"))}</li>
+  <li>Sharing No. 8 (Post-Session 11)<br>${link("Click here for Sharing No. 8", g("s8"))}</li>
+  <li>Sharing No. 9 (Post-Session 12)<br>${link("Click here for Sharing No. 9", g("s9"))}</li>
+  <li>Sharing No. 10 (Post-Session 13)<br>${link("Click here for Sharing No. 10", g("s10"))}</li>
+</ul>
+
+<h3>Quizzes</h3>
+<ul>
+  <li>Quiz No. 1<br>${link("Click here for Quiz No. 1", g("q1"))}</li>
+  <li>Quiz No. 2<br>${link("Click here for Quiz No. 2", g("q2"))}</li>
+  <li>Quiz No. 3<br>${link("Click here for Quiz No. 3", g("q3"))}</li>
+  <li>Quiz No. 4<br>${link("Click here for Quiz No. 4", g("q4"))}</li>
+  <li>Quiz No. 5<br>${link("Click here for Quiz No. 5", g("q5"))}</li>
+  <li>Quiz No. 6<br>${link("Click here for Quiz No. 6", g("q6"))}</li>
+  <li>Quiz No. 7<br>${link("Click here for Quiz No. 7", g("q7"))}</li>
+</ul>
+
+<h2>Video Assignments</h2>
+<p>${link("Click here to view Video Assignment Guide 1", g("video1"))}<br>
+${link("Click here to view Video Assignment Guide 2", g("video2"))}</p>
+
+<h2>Field Training Guide</h2>
+<p>${link("Click here to view the Field Training Instructions", g("ftguide"))}</p>
+<ul>
+  <li>Field Training 1 Form<br>${link("Click here for Field Training 1 Form", g("ft1"))}</li>
+  <li>Field Training 2 Form<br>${link("Click here for Field Training 2 Form", g("ft2"))}</li>
+  <li>Field Training 3 Form<br>${link("Click here for Field Training 3 Form", g("ft3"))}</li>
+</ul>
+
+<h2>Final Exam</h2>
+<p>${link("Click here to take the Final Exam", g("final"))}</p>
+`;
+
+      document.getElementById("output").innerHTML = html;
+    }
+  </script>
+</body>
+</html>
